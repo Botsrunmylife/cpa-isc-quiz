@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CPA ISC - 75 Must Know Questions Quiz</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #1a1a2e;
+    color: #eee;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+  h1 {
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+    color: #e94560;
+    text-align: center;
+  }
+  .progress-bar {
+    width: 100%;
+    max-width: 700px;
+    height: 8px;
+    background: #333;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #e94560, #0f3460);
+    border-radius: 4px;
+    transition: width 0.4s ease;
+  }
+  .score-display {
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+    color: #aaa;
+  }
+  .card {
+    background: #16213e;
+    border-radius: 12px;
+    padding: 30px;
+    max-width: 700px;
+    width: 100%;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  }
+  .question-num {
+    color: #e94560;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .question-text {
+    font-size: 1.15rem;
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+  .options { list-style: none; }
+  .options li {
+    background: #0f3460;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 1rem;
+  }
+  .options li:hover:not(.disabled) {
+    border-color: #e94560;
+    transform: translateX(4px);
+  }
+  .options li.disabled { cursor: default; opacity: 0.7; }
+  .options li.selected { border-color: #e94560; background: #1a1a4e; }
+  .options li.correct-answer { border-color: #00c853; background: #0a3d1a; opacity: 1 !important; }
+  .options li.wrong-answer { border-color: #ff1744; background: #3d0a0a; opacity: 1 !important; }
+
+  .explanation {
+    margin-top: 20px;
+    padding: 18px;
+    border-radius: 8px;
+    line-height: 1.6;
+    display: none;
+    font-size: 0.95rem;
+  }
+  .explanation.correct-bg { background: #0a3d1a; border-left: 4px solid #00c853; }
+  .explanation.wrong-bg { background: #3d0a0a; border-left: 4px solid #ff1744; }
+  .explanation .verdict { font-weight: 700; font-size: 1.05rem; margin-bottom: 6px; }
+
+  .btn {
+    display: none;
+    margin-top: 20px;
+    padding: 12px 32px;
+    background: #e94560;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn:hover { background: #c7364f; }
+
+  .results {
+    text-align: center;
+    padding: 40px 20px;
+  }
+  .results h2 { font-size: 2rem; margin-bottom: 15px; }
+  .results .big-score { font-size: 4rem; font-weight: 800; color: #e94560; }
+  .results .summary { font-size: 1.1rem; color: #aaa; margin-top: 10px; }
+  .results .btn { display: inline-block; margin-top: 25px; }
+</style>
+</head>
+<body>
+
+<h1>CPA ISC Exam - Practice Quiz</h1>
+<div class="score-display" id="scoreDisplay">Question 1 of 30 &nbsp;|&nbsp; Score: 0 / 0</div>
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+
+<div class="card" id="card">
+  <div class="question-num" id="questionNum"></div>
+  <div class="question-text" id="questionText"></div>
+  <ul class="options" id="options"></ul>
+  <div class="explanation" id="explanation"></div>
+  <button class="btn" id="nextBtn" onclick="nextQuestion()">Next Question</button>
+</div>
+
+<script>
+const questions = [
+  {
+    q: "A set of logically related files is known as a",
+    opts: ["Record", "Field", "Database", "Entity"],
+    answer: 2,
+    reason: "A database is a set of logically related files. A record is a row in a table, a field is a column, and an entity is a person, place, or thing about which data is stored."
+  },
+  {
+    q: "In database management, an attribute in a table that is used to find a record in a table but that does not uniquely identify a record or row in that table is known as a",
+    opts: ["Primary Key", "Private Key", "Secondary Key", "Public Key"],
+    answer: 2,
+    reason: "A secondary key is used to find a record but does not uniquely identify it. A primary key uniquely identifies each record. Private and public keys are encryption concepts, not database keys."
+  },
+  {
+    q: "In an SQL query, if the goal is to select all columns from Table 1, the statement should include a",
+    opts: ["Semi colon", "Star", "Comma", "Colon"],
+    answer: 1,
+    reason: "To select all columns from Table 1, use: SELECT * FROM \"Table 1\". The asterisk (*) or star is used as a wildcard to select all columns."
+  },
+  {
+    q: "In a SQL query, after SELECT and FROM we can specify how we want the data to be filtered by adding WHERE, which is referred to as a",
+    opts: ["Condition", "Logical operator", "Aggregate function", "Comparison Operator"],
+    answer: 0,
+    reason: "The WHERE clause adds a condition to filter the data returned by a SQL query. Logical operators (AND, OR) combine conditions, aggregate functions (SUM, COUNT) perform calculations, and comparison operators (=, >, <) compare values within conditions."
+  },
+  {
+    q: "A wired LAN that is fast and very secure should be built using",
+    opts: ["Twisted Pair", "Microwave Media", "Fiber Optic", "Bluetooth"],
+    answer: 2,
+    reason: "If the goal of a wired LAN is speed and security, fiber optics should be used. Microwave media and Bluetooth are wireless, not wired. Twisted pair is wired but slow."
+  },
+  {
+    q: "In which of the following does the Cloud Service Provider take on responsibility for the operating system and the customer writes and configures an application?",
+    opts: ["Platform as a service (PaaS)", "Software as a service (SaaS)", "Infrastructure as a service (IaaS)", "All of these"],
+    answer: 0,
+    reason: "With PaaS, the CSP takes on responsibility for the operating system but the customer writes and configures any application."
+  },
+  {
+    q: "When using PaaS, organizations assess the PaaS provider's track record for uptime and availability to",
+    opts: ["Minimize the need for access controls, encryptions, and regular backups", "Minimize the risk of downtime and service disruptions", "Reduce the effort and resources required when switching to a new vendor", "All of these"],
+    answer: 1,
+    reason: "To minimize downtime risk, organizations should assess the PaaS provider's track record for uptime and availability. Disruption could result in a lack of customer trust and lost revenue. A is about data security risk control. C describes vendor lock-in, which is not reduced by assessing uptime."
+  },
+  {
+    q: "Analysis of data in a database using tools which look for trends or anomalies without knowledge in advance of the meaning of the data is referred to as",
+    opts: ["Data warehousing", "Data operations", "Data redundancy", "Data mining"],
+    answer: 3,
+    reason: "Data mining is an analysis of data in a database using tools which look for trends or anomalies without knowledge in advance of the meaning of the data."
+  },
+  {
+    q: "The term data redundancy is associated with which of the following?",
+    opts: ["Relational databases", "Flat file systems", "Slicing and dicing", "Drilling down"],
+    answer: 1,
+    reason: "Flat file systems are simple and easy to implement, but they have limitations and data redundancy is a limitation of a flat file system. This redundancy or duplication of data can waste storage space, make it difficult to maintain data consistency, and make it impossible to perform data mining."
+  },
+  {
+    q: "In a decision support system, the ability to move from summary information to detailed information when data mining is known as",
+    opts: ["Data Warehousing", "Drilling Down", "Slicing and Dicing", "Leveling Up"],
+    answer: 1,
+    reason: "In a decision support system, the ability to move from summary information to detailed information when data mining is known as drilling down. An example is viewing an accounts receivable customer balance and \"drilling down\" to see the invoices and payments."
+  },
+  {
+    q: "Which of the following systems provides middle level managers with predefined reports that they can use for routine recurring decision making?",
+    opts: ["Transaction processing systems", "Executive support systems", "Decision support systems", "Management information systems"],
+    answer: 3,
+    reason: "Management information systems (MIS) provides users with predefined reports that managers can use for planning, controlling, decision making, organizing and staffing, routine, recurring decisions both internal and external decisions daily, weekly, monthly."
+  },
+  {
+    q: "Which of the following is a subset of DSS that supports long range strategic initiatives and features a greater use of external data?",
+    opts: ["Management information system", "Group Support System", "Flat File System", "Executive support system"],
+    answer: 3,
+    reason: "Executive support systems (ESSs) are a subset of DSS that are especially designed for forecasting and making long-range, strategic decisions, and they place greater emphasis on external data. The need to consider a large proportion of external information in the decision process makes an ESS the best choice."
+  },
+  {
+    q: "In ERP System architecture, the database server and web application server",
+    opts: ["Both reside on the second tier in three-tier architecture", "Each reside in separate tiers in two-tier architecture", "Both reside on the second tier in two and three-tier architecture", "Both reside on the second tier in two-tier architecture"],
+    answer: 3,
+    reason: "In a two-tier architecture, the client interface is on the first tier. The database server and web application server reside together on the second tier."
+  },
+  {
+    q: "Which of the following is correct regarding the online analytical processing system (OLAP) and the Online transaction processing (OLTP) within an ERP system?",
+    opts: ["The OLAP incorporates data mining and data warehousing capabilities within an ERP", "The OLAP is primarily concerned with collecting data as it records day-to-day operational transactions", "The OLTP is primarily concerned with analyzing data, not collecting it", "All of the Above"],
+    answer: 0,
+    reason: "With ERP systems, OLAP incorporates data mining and data warehousing within an ERP system. B is wrong because OLAP is NOT primarily concerned with collecting data, but analyzing it. C is wrong because OLTP is primarily concerned with collecting data."
+  },
+  {
+    q: "Changes to business processes to improve the accounting information system include all of the following except?",
+    opts: ["Training and Standardization", "Standardization and Integration", "Integration and Outsourcing", "Availability and Integrity"],
+    answer: 3,
+    reason: "Availability and Integrity do not apply to changes to business processes to improve accounting information systems. Changes to business processes that are designed to improve the AIS include automation, standardization, outsourcing, integration, and training."
+  },
+  {
+    q: "Which of the following improvements to business processes stitches together elements from on-premises and cloud sources into a seamless productive environment?",
+    opts: ["Automation", "Integration", "Onshoring", "Standardization"],
+    answer: 1,
+    reason: "Integration stitches together elements from on-premises and cloud sources into a seamless productive environment for data accuracy and accessibility. Automation refers to using technology to perform tasks without human intervention. Benefits of integration include improved data accuracy by eliminating data silos."
+  },
+  {
+    q: "Which of the following changes refers to the use of consistent processes, procedures, and systems across an organization with goals of improved efficiency and data quality of the AIS?",
+    opts: ["Automation", "Standardization", "Integration", "Outsourcing"],
+    answer: 1,
+    reason: "Standardization refers to the use of consistent processes, procedures, and systems across an organization with goals of improved efficiency and data quality of the AIS."
+  },
+  {
+    q: "Which of the following is NOT a type of outsourcing?",
+    opts: ["Offshoring", "Onshoring", "Nearshoring", "Farshoring"],
+    answer: 3,
+    reason: "Farshoring is not a recognized type of outsourcing. The three types of outsourcing are offshoring (to a distant country), onshoring (within the same country), and nearshoring (to a nearby country)."
+  },
+  {
+    q: "Which of the following is a disadvantage of outsourcing a business process?",
+    opts: ["Ability to leverage the supplier's expertise and increased innovation", "Decreased recruitment and operational costs", "Both", "Neither"],
+    answer: 3,
+    reason: "Neither is a disadvantage. Both are advantages of outsourcing as a business process and the question asked about disadvantages. Outsourcing helps to minimize recruitment and operational costs associated with finding qualified applicants."
+  },
+  {
+    q: "Outsourcing refers to the practice of hiring which of the following to perform a task or service that is typically done in-house?",
+    opts: ["Vendor or outside company to provide Platform as a Service (PaaS)", "Consultant or contractor to provide financial services", "Both", "Neither"],
+    answer: 2,
+    reason: "Outsourcing refers to the practice of hiring a vendor, consultant, contractor, outside company to perform a task or service that is typically done in-house."
+  },
+  {
+    q: "In a warehouse management system, what form is used in the warehouse to assemble the goods for customers' orders to be sent to the shipping department?",
+    opts: ["Packing ticket", "Picking ticket", "Sales invoice", "Bill of lading"],
+    answer: 1,
+    reason: "A picking ticket is used in the warehouse to assemble (pick) the goods for customers' orders to be sent to the shipping department."
+  },
+  {
+    q: "Which of the following files, forms or documents could indicate that a company may need to tighten up its policy of extending credit to customers?",
+    opts: ["Sales invoice", "Bill of lading", "Receivable aging schedule", "Packing Ticket"],
+    answer: 2,
+    reason: "A receivable aging schedule shows each receivable by age. If the company has many receivables that are more than six months past due, this could indicate that the company is extending credit to customers without first checking their credit history."
+  },
+  {
+    q: "In the expenditure cycle, which of the following describes the purpose of a voucher system?",
+    opts: ["Prevents the purchase of un-needed goods", "Prevents unauthorized payments", "Prevents the use of unauthorized vendors", "Prevents the extension of credit to unworthy customers"],
+    answer: 1,
+    reason: "A voucher system in the expenditure cycle prevents unauthorized payments by ensuring that all payments are properly authorized and documented before being processed."
+  },
+  {
+    q: "Which of the following correctly pairs the information provided from a transaction cycle to the general ledger?",
+    opts: ["Sales and cash payments information from revenue cycle", "Raw materials and work in process inventory information from the financing cycle", "Purchasing and cash payment information from the expenditures cycle", "All of these are correct"],
+    answer: 2,
+    reason: "Purchasing and cash payment information come from the expenditures cycle. A is wrong because sales and cash receipts (not payments) information come from the revenue cycle. B is wrong because raw materials and work in process inventory information comes from the production cycle."
+  },
+  {
+    q: "The general ledger cycle receives ______ from other cycles and generates ______",
+    opts: ["Reports, Financial statements", "Financial statements, Transactions", "Reports, Transactions", "Transactions, Financial Statements"],
+    answer: 3,
+    reason: "The general ledger cycle receives transactions from other cycles (revenue, expenditure, production, etc.) and generates financial statements (balance sheet, income statement, etc.)."
+  },
+  {
+    q: "If a company's plan includes fast recovery with no down-time, they are likely to have a",
+    opts: ["Cool Site", "Warm Site", "Cold Site", "Hot Site"],
+    answer: 3,
+    reason: "A hot site is a fully equipped backup facility that mirrors the primary site and allows for immediate failover with no downtime. It is the most expensive but provides the fastest recovery."
+  },
+  {
+    q: "Facilities and equipment are available onsite but still require configuration and restoration of data files in order to resume processing. This describes a",
+    opts: ["Cool Site", "Warm Site", "Cold Site", "Hot Site"],
+    answer: 1,
+    reason: "A warm site has facilities and equipment available onsite but still requires configuration and restoration of data files to resume processing. It's a middle ground between a cold site (empty facility) and a hot site (fully operational mirror)."
+  },
+  {
+    q: "Which of the following describes an incremental backup?",
+    opts: ["Only data that has changed since last Thursday at midnight, the date of the previous backup", "A full backup taken since the previous full backup", "Only data that has changed since the last full backup", "A backup that includes all of last year's and this year's data"],
+    answer: 0,
+    reason: "An incremental backup includes only data that has changed since the date of the previous backup, whereas in a differential backup, only data that has changed from the last full backup will be captured."
+  },
+  {
+    q: "Only data that has changed from the last full backup will be captured when using",
+    opts: ["An incremental backup", "A differential backup", "A full backup", "An off-site backup"],
+    answer: 1,
+    reason: "In a differential backup, only data that has changed from the last full backup will be captured. This is different from an incremental backup which captures changes since the last backup of any type."
+  },
+  {
+    q: "Regarding a service level agreement, ______ defines when the service is available and ______ refers to the punctuality of services to be performed when a technical issue is raised.",
+    opts: ["Service description, Responsiveness", "Reliability, Responsiveness", "Reliability, Service Description", "Service Description, Reliability"],
+    answer: 1,
+    reason: "Regarding a service level agreement, reliability defines when the service is available and responsiveness refers to the punctuality of services to be performed in response to a technical issue being raised."
+  },
+  {
+    q: "The main objective of a patch management system is to create a consistently configured environment that is secure against",
+    opts: ["Known and unknown vulnerabilities in operating systems and application software", "Known vulnerabilities in operating systems but not application software", "Known vulnerabilities in operating systems and application software", "Known and unknown vulnerabilities in application software but not operating systems"],
+    answer: 2,
+    reason: "The main objective of patch management is to create a consistently configured environment secure against known vulnerabilities in both operating systems and application software. Patches address known vulnerabilities, not unknown ones."
+  },
+  {
+    q: "What U.S. Federal law mandates the security of protected health information?",
+    opts: ["PCI DSS", "PHI", "HMO", "HIPAA"],
+    answer: 3,
+    reason: "HIPAA is a Federal law that mandates the security of protected health information. PCI DSS is not a federal law and applies to credit card processors. PHI is the health information that the law is designed to protect, not the law itself. HMO is a health maintenance organization subject to HIPAA."
+  },
+  {
+    q: "Regarding HIPAA legislation, what does PHI stand for?",
+    opts: ["Personal Health Information", "Protected Health Information", "Physician Health Information", "Physical Health Information"],
+    answer: 1,
+    reason: "PHI stands for Protected Health Information. PHI is any information in an individual's medical record that was created in providing a health care diagnosis or treatment to that individual and can be used to identify that individual such as X-rays or prescriptions."
+  },
+  {
+    q: "According to the General Data Protection Regulation, having appropriate integrity and confidentiality controls in place to protect data is part of what principle of GDPR?",
+    opts: ["Accuracy", "Storage limitation", "Accountability", "Security"],
+    answer: 3,
+    reason: "Having appropriate integrity and confidentiality controls in place to protect data is part of the Security principle of GDPR. The purpose of PCI DSS is to encourage and enhance cardholder data security. The purpose of HIPAA is to safeguard the privacy and security of PHI."
+  },
+  {
+    q: "Companies that process credit card and debit card transactions are subject to the PCI DSS standard as set forth in",
+    opts: ["The Federal Trade commission", "The Sarbanes Oxley act", "The Credit Card Fraud Act", "Contractual obligations with merchant vendors"],
+    answer: 3,
+    reason: "PCI Compliance is not dictated by law but rather by contractual obligation. PCI compliance is enforced through the terms of a merchant agreement between the business that accepts credit cards and the bank that processes the business's transactions."
+  },
+  {
+    q: "Which of the following is NOT an element in the NIST cybersecurity framework Core?",
+    opts: ["Identify", "Protect", "Detect", "Categorize"],
+    answer: 3,
+    reason: "Categorize is NOT an element in the NIST Cybersecurity Framework Core. The five core elements are: Identify, Protect, Detect, Respond, and Recover."
+  },
+  {
+    q: "Which of the following elements in the NIST Cybersecurity Framework Core is about timely discovering a cybersecurity event?",
+    opts: ["Identify", "Detect", "Protect", "Recover"],
+    answer: 1,
+    reason: "According to the NIST Cybersecurity Framework, the core element DETECT is about timely discovering a cybersecurity event. Speed matters when it comes to threat mitigation so that proper response can be put into action."
+  },
+  {
+    q: "The overall purpose of the Center for Internet Security (CIS) is to",
+    opts: ["Develop processes and technical controls to identify, classify, securely handle, retain, and dispose of data", "Establish the secure configuration of enterprise assets since their default configuration from the manufacturer is often vulnerable against threats", "Inventory, track, and correct operating systems and applications on the network so that only authorized software is installed and can execute", "Safeguard private and public organizations against cyber threats"],
+    answer: 3,
+    reason: "The Center for Internet Security is a non-profit entity whose purpose is to safeguard private and public organizations against cyber threats. The other options describe the purpose of individual CIS controls, not the overall purpose of CIS."
+  },
+  {
+    q: "According to the Center for Internet Controls (CIS), a company needs access control management in order to",
+    opts: ["Develop a plan to continuously assess and track vulnerabilities on all enterprise assets within the enterprise's infrastructure", "Track configuration changes from manufacturer's default settings to more secure settings", "Develop processes and controls to identify, classify, securely handle, retain, and dispose of data", "Remove employees and contractors from the system when their agreement ends"],
+    answer: 3,
+    reason: "According to CIS, a company needs access control management in order to remove employees and contractors from the system when their agreement ends. Insiders and former insiders pose a significant cybersecurity risk, making it important to remove their access when agreements end."
+  },
+  {
+    q: "The Regulation passed by the European Union covering the protection of personal information is known as",
+    opts: ["PCI DSS", "GDPR", "HIPAA", "COBIT 2019"],
+    answer: 1,
+    reason: "The Regulation passed by the European Union covering the protection of personal information is known as GDPR or General Data Protection Regulation. According to GDPR, any business that handles personal data from EU citizens are required to make certain disclosures to those consumers in the form of a privacy policy. PCI DSS is not a law. HIPAA applies to healthcare in the US."
+  },
+  {
+    q: "Which of the following best describes the purpose of COBIT 2019?",
+    opts: ["To encourage and enhance cardholder data security, protect credit card information from theft and disclosure", "To safeguard the privacy and security of Protected Health Information (PHI)", "To align IT with organizational governance", "All of these"],
+    answer: 2,
+    reason: "COBIT 2019's purpose is to align IT with organizational governance. Option A describes PCI DSS, and Option B describes HIPAA."
+  },
+  // ===== SET 2: Cybersecurity, Attacks, Controls, SOC =====
+  {
+    q: "The first stage of a cyber-attack, where the attacker collects information about the target system using social engineering is known as",
+    opts: ["Gaining access to the system", "Scanning", "Reconnaissance", "Escalation of privileges"],
+    answer: 2,
+    reason: "Reconnaissance is the first stage of a cyber-attack where the attacker collects information about the target system through various means, such as social engineering, search engines, and network mapping tools. Scanning happens after reconnaissance. Gaining access and escalation of privileges happen later."
+  },
+  {
+    q: "What is the purpose of the enumeration stage in a cyber-attack?",
+    opts: ["To elevate the attacker's level of access to the target system", "To hide the attacker's tracks", "To gain more detailed information about the target system", "To compromise the target system and its resources"],
+    answer: 2,
+    reason: "The purpose of the enumeration stage in a cyber-attack is to gather more detailed information about the target system. This can include usernames, network resources, and active services. The enumeration stage follows after the reconnaissance and scanning and before gaining access to the system. Choices A, B, and D happen after the enumeration stage."
+  },
+  {
+    q: "What is the final stage in a cyber-attack?",
+    opts: ["Escalation of privileges", "Maintaining access", "Covering tracks", "Scanning"],
+    answer: 2,
+    reason: "Covering tracks is the final stage in a cyber-attack. After gaining access, escalating privileges, and maintaining access, the attacker attempts to cover their tracks to avoid detection."
+  },
+  {
+    q: "Which of the following is an example of an internal threat agent?",
+    opts: ["Nation-state sponsored hacking group", "Cybercriminal organization", "An employee who steals sensitive information", "Hackers who gain unauthorized access to systems"],
+    answer: 2,
+    reason: "An employee who steals sensitive information is an example of an internal threat agent. Internal threat agents are individuals or groups within an organization who have authorized access to the organization's systems and information but use their access in a way that is harmful to the organization's security. Nation-state groups, cybercriminal organizations, and hackers are all external threat agents."
+  },
+  {
+    q: "What is the main difference between a threat actor and an adversary?",
+    opts: ["Threat actors are focused on tactics and techniques, while adversaries are focused on motivations", "Adversaries are focused on tactics and techniques, while threat actors are focused on motivations", "Threat actors are internal, while adversaries are external", "Adversaries are internal, while threat actors are external"],
+    answer: 0,
+    reason: "The main difference is that threat actors are focused on tactics and techniques, while adversaries are focused on motivations."
+  },
+  {
+    q: "What is the purpose of classifying threat agents into categories?",
+    opts: ["To understand the motivations and tactics of different types of threat agents", "To determine the level of technical expertise of threat agents", "To identify the source of a cyber-attack", "To categorize different types of cyber-attacks"],
+    answer: 0,
+    reason: "The purpose of classifying threat agents into categories is to understand the motivations and tactics of different types of threat agents."
+  },
+  {
+    q: "Software allowing unauthorized access to a system by omitting normal logon procedures is known as a",
+    opts: ["Backdoor", "Physical attack", "Mobile Device attack", "Web application attack"],
+    answer: 0,
+    reason: "Software allowing unauthorized access to a system by omitting normal logon procedures is known as a backdoor. Backdoors are typically installed by attackers to maintain access to a compromised system."
+  },
+  {
+    q: "Which of the following about a denial-of-service attack is NOT correct?",
+    opts: ["It floods a network with traffic to overwhelm servers", "It can be launched from multiple computers (DDoS)", "It aims to steal sensitive data from the target", "It makes services unavailable to legitimate users"],
+    answer: 2,
+    reason: "A denial-of-service attack aims to make services unavailable to legitimate users, not to steal sensitive data. DoS attacks work by flooding a network or server with excessive traffic."
+  },
+  {
+    q: "Which of the following attacks are a form of social engineering that rely on human interaction to trick people into divulging confidential information?",
+    opts: ["Denial of service attacks and Phishing", "Spoofing and logic bombs", "Backdoors and Denial of service attacks", "Spoofing and Phishing"],
+    answer: 3,
+    reason: "Spoofing and phishing are types of social engineering that rely on human interaction to trick people into divulging confidential information."
+  },
+  {
+    q: "Attacking a computer by sending thousands or millions of identical emails to the address is referred to as",
+    opts: ["Logic Bomb", "Spoofing", "Email Bombing", "Phishing"],
+    answer: 2,
+    reason: "Email bombing is the act of attacking a computer by sending thousands or millions of identical emails to an address to overwhelm the mail server."
+  },
+  {
+    q: "While network administrators use these analyzers to monitor network performance or troubleshoot problems with network communications, attackers also use these tools to capture usernames, passwords and IP addresses.",
+    opts: ["Packet sniffers", "Botnets", "Malware", "Trojan horse"],
+    answer: 0,
+    reason: "Packet sniffers are network analyzers that can be used by administrators to monitor network performance, but attackers also use them to capture sensitive data like usernames, passwords, and IP addresses."
+  },
+  {
+    q: "Which of the following is a form of social engineering involving a phony story about a person being in distress, in order to deceive an individual into granting access to a system?",
+    opts: ["Eavesdropping", "Backdoor", "Spoofing", "Salami Fraud"],
+    answer: 2,
+    reason: "Spoofing is a form of social engineering that involves creating a phony story or impersonating someone in distress to deceive an individual into granting access to a system."
+  },
+  {
+    q: "A type of security vulnerability that occurs when a program writes more data to a contiguous block of memory than it is capable of holding is called a",
+    opts: ["Salami Fraud", "Buffer Overflow", "Mobile Code", "SQL injection"],
+    answer: 1,
+    reason: "When a buffer overflow occurs, more data is written to the buffer than it can hold, causing the excess data to overwrite adjacent memory locations and potentially leading to program crashes or security vulnerabilities. Salami Fraud is a financial crime. Mobile code refers to code downloaded from a remote server. SQL injection targets databases."
+  },
+  {
+    q: "Which of the following is a technique that might be used in a cyber-attack involving mobile code?",
+    opts: ["Malvertising", "Social Engineering", "Exploiting", "All of these"],
+    answer: 3,
+    reason: "Malvertising is the use of malicious ads to deliver mobile code. Social engineering tricks users into performing actions. Exploits take advantage of vulnerabilities. All of these can be used in mobile code attacks."
+  },
+  {
+    q: "Which of the following is a type of mobile code attack that involves taking advantage of vulnerabilities in software or systems to gain unauthorized access or execute malicious code?",
+    opts: ["Buffer overflow", "Social engineering", "Phishing", "Exploits"],
+    answer: 3,
+    reason: "Exploits involve taking advantage of vulnerabilities in software or systems to gain unauthorized access or execute malicious code."
+  },
+  {
+    q: "A situation where two or more processes attempt to access the same resource at the same time is referred to as a",
+    opts: ["Buffer overflow", "Race Condition", "SQL injection", "Cross-Site Script"],
+    answer: 1,
+    reason: "A race condition is a situation where two or more processes attempt to access the same resource at the same time."
+  },
+  {
+    q: "Regarding cyber-attacks, which of the following best describes a race condition?",
+    opts: ["A method that can help prevent buffer overflows", "A hacker inserting script into a trusted website", "Executing commands against a database via an insecure web application", "Taking advantage of the need that computing systems must execute some tasks in specific sequence"],
+    answer: 3,
+    reason: "A race condition takes advantage of the need that computing systems must execute some tasks in specific sequence."
+  },
+  {
+    q: "Which of the following best describes the cyber-attack known as a SQL injection?",
+    opts: ["A security vulnerability when a program tries to write more data to a buffer than it can hold", "The practice of sending fake emails or texts that appear to be from a legitimate source", "A cyber-attack that involves injecting malicious code into an otherwise trusted website", "A type of cyber-attack designed to execute commands against a database"],
+    answer: 3,
+    reason: "A SQL injection is a type of cyber-attack designed to execute commands against a database."
+  },
+  {
+    q: "The primary goal of a cross site scripting (XSS) attack is",
+    opts: ["To steal sensitive data", "To temporarily disable a website", "To destroy a website", "None of these"],
+    answer: 0,
+    reason: "The primary goal of a cross site scripting (XSS) attack is to steal sensitive data."
+  },
+  {
+    q: "Which of the following is a characteristic of Cross-Site Scripting (XSS) attacks?",
+    opts: ["Attackers use stolen login credentials to gain access to sensitive data", "Attackers inject malicious scripts into web pages viewed by other users", "Attackers gain unauthorized access by exploiting vulnerabilities in SQL databases", "Attackers redirect users to a fake website to steal their login credentials"],
+    answer: 1,
+    reason: "In XSS attacks, attackers inject malicious scripts into web pages viewed by other users."
+  },
+  {
+    q: "What is a Covert Channel?",
+    opts: ["A method of hiding communication between two parties from a third party", "A type of attack that involves reusing the same data in multiple requests", "A situation where the behavior of a system depends on the timing of events", "Gaining unauthorized access by exploiting vulnerabilities in SQL databases"],
+    answer: 0,
+    reason: "A covert channel is a method of hiding communication between two parties from a third party."
+  },
+  {
+    q: "In which of the following attacks does Susan eavesdrop on a secure network connection, intercept it without modification and then send it to its original destination as if she were the sender?",
+    opts: ["Replay attack", "Covert channel", "Race Condition", "Buffer Overflow"],
+    answer: 0,
+    reason: "A replay attack is where an unauthorized user eavesdrops on a secure network connection, intercepts it without modification and then sends it to its original destination as if she were the sender."
+  },
+  {
+    q: "What is the best way to prevent Cross-Site Scripting (XSS) attacks?",
+    opts: ["Implementing strong password policies", "Enabling server-side validation of user input", "Using complex encryption algorithms", "Installing anti-virus software on client machines"],
+    answer: 1,
+    reason: "Enabling server-side validation of user input (commonly known as input validation) is the best way to prevent XSS attacks. By validating input on the server-side, web applications ensure that only safe data is processed and malicious scripts are filtered out."
+  },
+  {
+    q: "How can race condition vulnerabilities be prevented?",
+    opts: ["Implementing strong password policies", "Enforcing strict access controls on network resources", "Implementing proper synchronization mechanisms", "Disabling or limiting the execution of code from untrusted sources"],
+    answer: 2,
+    reason: "Implementing proper synchronization mechanisms is the most effective way to prevent race condition vulnerabilities."
+  },
+  {
+    q: "How can covert channels be prevented?",
+    opts: ["Implementing strong password policies", "Enforcing strict access controls on network resources", "Using encryption to protect sensitive data", "Implementing proper access control mechanisms"],
+    answer: 3,
+    reason: "Implementing proper access control mechanisms is the most effective way to prevent covert channels. By properly controlling access to resources, systems can ensure that sensitive data is not leaked through covert channels."
+  },
+  {
+    q: "What is the best way to prevent buffer overflow attacks?",
+    opts: ["Using complex encryption algorithms to protect sensitive data", "Enforcing strict access controls on network resources", "Implementing input validation and proper boundary checks", "Disabling or limiting the execution of code from untrusted sources"],
+    answer: 2,
+    reason: "Implementing input validation and proper boundary checks is the most effective way to prevent buffer overflow attacks. By validating input and performing boundary checks, programs ensure data does not exceed its allocated buffer size."
+  },
+  {
+    q: "What is the most effective way to prevent SQL injection attacks?",
+    opts: ["Using complex encryption algorithms to protect sensitive data", "Enforcing strict access controls on network resources", "Implementing input validation and parameterized queries", "Disabling or limiting the execution of code from untrusted sources"],
+    answer: 2,
+    reason: "Implementing input validation and parameterized queries is the most effective way to prevent SQL injection attacks. By validating input and using parameterized queries, web applications ensure SQL commands are properly constructed and don't allow attackers to inject malicious code."
+  },
+  {
+    q: "Each of the following is correct regarding security issues related to the Internet of Things (IoT) EXCEPT?",
+    opts: ["IoT devices are not usually designed with security as a core concept", "Once an attacker has remote access to an IoT device, they may be able to access other devices on the network", "Physical and logical access should be limited, and all activity monitored", "A possible secure implementation is to NOT deploy a distinct network for the IoT equipment"],
+    answer: 3,
+    reason: "The correct implementation is to deploy a distinct network for IoT equipment and keep it separate and isolated from the primary network. NOT deploying a distinct network would be insecure."
+  },
+  {
+    q: "Which of the following is an example of interoperability issues related to the Internet of Things (IoT)?",
+    opts: ["A smart refrigerator has a vulnerability fixed in a software update but the device cannot run the update", "IoT devices from different manufacturers may not work well together, leading to security vulnerabilities", "An employee with system access steals sensitive information and sells it to a competitor", "All of these"],
+    answer: 1,
+    reason: "IoT devices from different manufacturers may not work well together, leading to security vulnerabilities. For example, a smart home system integrating devices from different manufacturers may not have secure communication between devices, making it easier for attackers to gain access."
+  },
+  {
+    q: "In threat modeling, what is considered the first and last step?",
+    opts: ["Identifying assets, identifying threats", "Identifying threats, assessing risks", "Identifying threats, developing mitigation strategies", "Identifying assets, continuously monitoring and evaluating the system"],
+    answer: 3,
+    reason: "The threat modeling process involves: identifying assets, defining the attack surface, identifying threats, assessing risk, developing mitigation strategies, implementing mitigation strategies, and continuously monitoring and evaluating the system. So identifying assets is first and monitoring/evaluating is last."
+  },
+  {
+    q: "In Threat Modeling, which of the following is part of monitoring and evaluating?",
+    opts: ["Updating the Threat Model", "Evaluating the Effectiveness of Mitigation Strategies", "Both", "Neither"],
+    answer: 2,
+    reason: "It is important to regularly evaluate the effectiveness of mitigation strategies so they can be improved as needed, and to update the Threat Model as the system changes so the organization is always aware of the most critical risks."
+  },
+  {
+    q: "Which of the following is the first step in threat modeling?",
+    opts: ["Identifying assets", "Defining the attack surface", "Identifying threats", "Assessing risk"],
+    answer: 0,
+    reason: "The threat modeling process begins with identifying assets, followed by defining the attack surface, identifying threats, assessing risk, developing mitigation strategies, implementing them, and continuously monitoring."
+  },
+  {
+    q: "A security solution that monitors network traffic for signs of suspicious activity and can automatically take action to prevent an attack is referred to as",
+    opts: ["Media access control filtering", "System hardening", "Wi-Fi Protected Access 3 (WPA3)", "Intrusion Detection and Prevention System (IDPS)"],
+    answer: 3,
+    reason: "An IDPS monitors network traffic for signs of suspicious activity and can automatically take action to prevent an attack. They typically rely on a database of signatures that represent known threats and malicious activity patterns."
+  },
+  {
+    q: "What is the benefit of segmentation in network security?",
+    opts: ["To allow a user to connect to a private network over the internet", "To require multiple forms of identification to gain system access", "To limit the potential damage that can be caused by a security breach", "To separately secure each node used to access the network remotely"],
+    answer: 2,
+    reason: "Segmentation involves dividing a network into smaller, manageable segments, each with its own set of security controls, to reduce the attack surface and limit the damage that can be caused by a security breach."
+  },
+  {
+    q: "Adding an extra layer of security to login processes by requiring users to provide a password and a security token is best referred to as",
+    opts: ["Virtual private network", "Two-factor authentication", "Network isolation", "Endpoint security"],
+    answer: 1,
+    reason: "Two-factor authentication adds an extra layer of security by requiring users to provide two forms of identification - something they know (password) and something they have (security token)."
+  },
+  {
+    q: "Which of the following is correct regarding a VPN? A. A VPN is a communication channel between two entities across an untrusted network. B. Allows a user to connect to a private network over the internet.",
+    opts: ["A only", "B only", "Both", "Neither"],
+    answer: 2,
+    reason: "A VPN is a communication channel between two entities across an untrusted network that provides access control, authentication, confidentiality, and integrity. It also allows a user to connect to a private network over the internet to access network resources as if directly connected."
+  },
+  {
+    q: "Which of the following best describes the purpose of vulnerability management?",
+    opts: ["To protect a system from all possible attacks", "To identify and remediate security weaknesses in a system", "To prevent any unauthorized access to a system", "To monitor network traffic and block suspicious activities"],
+    answer: 1,
+    reason: "Vulnerability management is the process of identifying and remediating security weaknesses in a system, then taking steps to mitigate those vulnerabilities to reduce the risk of a successful cyber-attack."
+  },
+  {
+    q: "What is the primary goal of layered security?",
+    opts: ["To secure only the most critical assets of an organization", "To implement multiple security measures at different levels to provide comprehensive security", "To limit the number of security measures in use to minimize complexity", "To rely on a single, strong security measure to protect an organization"],
+    answer: 1,
+    reason: "The primary goal of layered security (defense-in-depth) is to implement multiple security measures at different levels to provide comprehensive security."
+  },
+  {
+    q: "Which of the following is an example of a people-focused security control in a defense-in-depth strategy?",
+    opts: ["Network segmentation", "Two-factor authentication", "Firewalls", "Employee Training"],
+    answer: 3,
+    reason: "Employee training is a people-focused security control in a defense-in-depth strategy."
+  },
+  {
+    q: "Which of the following is an example of a physical security measure that can be used in a defense-in-depth approach?",
+    opts: ["Incident response planning", "Firewalls", "Encryption", "Fingerprints and facial recognition"],
+    answer: 3,
+    reason: "Fingerprints and facial recognition (biometrics) are examples of physical security measures used in a defense-in-depth approach."
+  },
+  {
+    q: "Which of the following security measures is often implemented through role-based access control (RBAC) mechanisms?",
+    opts: ["Whitelisting", "Least Privilege", "Zero Trust", "All of these"],
+    answer: 1,
+    reason: "Least privilege is often implemented through RBAC. In RBAC, users are assigned to different roles, and each role is granted the minimum set of permissions necessary to perform the tasks associated with that role."
+  },
+  {
+    q: "Which of the following is a security technique that involves allowing only approved applications, services, and devices to run on a system or network?",
+    opts: ["Whitelisting", "Need-to-Know", "Least Privilege", "Zero Trust"],
+    answer: 0,
+    reason: "Whitelisting is a security technique that involves allowing only approved applications, services, and devices to run on a system or network."
+  },
+  {
+    q: "The main difference between \"least-privilege\" and \"need-to-know\" is that",
+    opts: ["Least-privilege limits access to systems and resources", "Need-to-know limits access to information", "Both", "Neither"],
+    answer: 2,
+    reason: "Both statements are correct. Least-privilege is concerned with limiting access to systems and resources, while need-to-know is concerned with limiting access to data/information."
+  },
+  {
+    q: "A web application requires read-only access to a database, but not write access. By limiting the application's access to only the resources it needs, this is an example of",
+    opts: ["Whitelisting", "Need-to-Know", "Least Privilege", "Zero-Trust"],
+    answer: 2,
+    reason: "By limiting the application's access to only read-only (the minimum it needs to function), the risk of accidental modification or deletion of data is reduced. This is an example of least-privilege."
+  },
+  {
+    q: "Ball Corp system passwords must be at least eight characters long, include letters, numbers, and symbols, must not be shared, and must be changed every 90 days. This is an example of a",
+    opts: ["Risk-adaptive access control", "Role-based access control", "Rule-based access control", "Security Policy"],
+    answer: 3,
+    reason: "This describes a security policy - a set of rules and guidelines that define how an organization manages and protects its information assets."
+  },
+  {
+    q: "Which of the following access control models assigns permissions based on a predefined set of criteria such as time of day, location, and user identity?",
+    opts: ["Role-based access control", "Rule-based access control", "Discretionary access control", "All of these"],
+    answer: 1,
+    reason: "Rule-based access control assigns permissions based on a predefined set of criteria such as time of day, location, and user identity."
+  },
+  {
+    q: "Colonial Bank has loan officers, tellers, and managers. Security Administrators created a group named \"loan officers\" and placed each loan officer's user account into this group, then assigned appropriate privileges to the group. This is an example of what type of access control?",
+    opts: ["Role-based", "Rule-based", "Discretionary", "Risk-Adaptive"],
+    answer: 0,
+    reason: "This is role-based access control (RBAC) where users are grouped by their role and permissions are assigned to the group/role."
+  },
+  {
+    q: "Ralph created a file in Microsoft Word and granted permissions only to Bernie and Hanson. As the file owner, Ralph granted read-only access to Bernie but full access to Hanson. This is an example of",
+    opts: ["Role based access", "Rule based access", "Discretionary access", "Risk adaptive access"],
+    answer: 2,
+    reason: "Discretionary access control (DAC) is where every object has an owner, and the owner can grant or deny access to any other subjects."
+  },
+  {
+    q: "Which of the following is a preventive control measure that can be used to protect against social engineering attacks such as phishing?",
+    opts: ["System hardening", "Intrusion prevention systems", "Signature based detection", "Encryption"],
+    answer: 0,
+    reason: "System hardening is a preventive control measure that can be used to protect against social engineering attacks such as phishing."
+  },
+  {
+    q: "Which of the following describes a detective control known as a honeypot?",
+    opts: ["A type of malware that infects computers and steals sensitive data", "A decoy system designed to attract cyber attackers", "A method of encrypting sensitive data", "A type of firewall that blocks unauthorized network traffic"],
+    answer: 1,
+    reason: "A honeypot is a decoy system designed to attract cyber attackers and monitor their activities."
+  },
+  {
+    q: "Which of the following is an example of a security awareness activity?",
+    opts: ["Viewing a demonstration on secure coding practices", "Obtaining a degree in cybersecurity", "Attending a workshop on incident response procedures", "Watching a video on how to identify phishing emails"],
+    answer: 3,
+    reason: "Watching a video on how to identify phishing emails is an example of a security awareness activity. Security awareness establishes a common baseline of security understanding across the entire organization."
+  },
+  {
+    q: "Security _____ is typically targeted to groups of employees with similar job functions while Security _____ establishes a common baseline of security understanding across the entire organization.",
+    opts: ["Training, Awareness", "Training, Education", "Education, Training", "Awareness, Training"],
+    answer: 0,
+    reason: "Security training is targeted to specific groups of employees who require the same level of security knowledge for their job functions. Security awareness covers a wide range of topics including password security, phishing risks, and reporting security incidents."
+  },
+  {
+    q: "Using asymmetric encryption, if Home Depot wants to send confidential payroll data to ADP so that only ADP can read it, which of the following is correct?",
+    opts: ["Home Depot will encrypt with Home Depot's private key", "Home Depot will encrypt with ADP's private key", "Home Depot will encrypt with ADP's public key", "Home Depot will encrypt with Home Depot's public key"],
+    answer: 2,
+    reason: "Home Depot will encrypt their payroll data with ADP's public key so that only ADP can decrypt the message using ADP's private key. This ensures only ADP can read the confidential information."
+  },
+  {
+    q: "Which encryption algorithm is commonly used for \"data in transit\"?",
+    opts: ["SSL/TLS", "Blowfish", "AES", "Twofish"],
+    answer: 0,
+    reason: "SSL/TLS (Secure Sockets Layer/Transport Layer Security) is commonly used for data in transit encryption, providing secure communication over the internet. AES, Blowfish, and Twofish are encryption algorithms commonly used for data at rest."
+  },
+  {
+    q: "Which of the following is an example of \"data at rest\" encryption?",
+    opts: ["Encrypting email messages using PGP", "Accessing a website using HTTPS", "Encrypting files on a computer's hard drive", "Using a VPN to encrypt data sent over the internet"],
+    answer: 2,
+    reason: "Encrypting files on a computer's hard drive is an example of data at rest encryption. Data at rest refers to information stored on a device, server, or other storage medium."
+  },
+  {
+    q: "Which of the following data protection techniques replaces all sensitive data in a data set with a random string of characters that remains the same for each use of that data?",
+    opts: ["Data masking", "Tokenization", "Data anonymization", "Data mining"],
+    answer: 1,
+    reason: "Tokenization replaces sensitive data with a random string of characters known as a token. For example, a credit card number \"4511 1111 9999 8888\" would be replaced by a token like \"T1h6MnCvG8p\" stored in the database instead of the actual number."
+  },
+  {
+    q: "Which of the following is a technique used to hide sensitive data by replacing much of it with fake or dummy data?",
+    opts: ["Data masking", "Tokenization", "Data anonymization", "All of these"],
+    answer: 0,
+    reason: "Data masking involves replacing much of the original sensitive data with fake or dummy data. It obscures some but not all data. For example, a credit card number \"1234-5678-9012-3456\" could be masked as \"************3456\"."
+  },
+  {
+    q: "What is one way that obtaining cybersecurity insurance can help an organization better manage its risks?",
+    opts: ["By requiring all employees to undergo regular background checks", "By providing automatic software updates and security patches", "By requiring the implementation of specific security controls and policies", "By outsourcing all IT security responsibilities to the insurance provider"],
+    answer: 2,
+    reason: "To qualify for insurance coverage, an organization may need to implement specific security controls and policies such as firewalls, IDPS, encryption, access controls, and regular vulnerability assessments. This helps reduce the likelihood of a security incident."
+  },
+  {
+    q: "Which of the following is an example of a security event but not necessarily a security incident?",
+    opts: ["A DoS attack that takes a website offline", "A virus that infects a computer", "An employee accidentally deleting important data", "A firewall blocking an unauthorized IP address"],
+    answer: 3,
+    reason: "A firewall blocking an unauthorized IP address is a security event but not necessarily a security incident. It is the system working as intended."
+  },
+  {
+    q: "What is the main focus of a SOC 1 Type 1 engagement?",
+    opts: ["Testing the operating effectiveness of controls", "Evaluating the design and implementation of controls as of a specific date", "Assessing the risk management framework of an organization", "Providing assurance on financial statements"],
+    answer: 1,
+    reason: "SOC 1 Type 1 engagements provide an opinion on the design and implementation of controls as of a specific date, but do not evaluate their operating effectiveness."
+  },
+  {
+    q: "What is the primary objective of a SOC 1 Type 2 engagement?",
+    opts: ["To evaluate the design and implementation of controls as of a specific date", "To assess the risk management framework of an organization", "To test the operating effectiveness of controls over a period of time", "To provide assurance on financial statements"],
+    answer: 2,
+    reason: "SOC 1 Type 2 engagement covers a period of time, typically six to twelve months, during which the auditor evaluates the design and operating effectiveness of the organization's internal controls over financial reporting (ICFR)."
+  },
+  {
+    q: "When should an organization undergo a SOC 1 Type 1 engagement rather than a SOC 1 Type 2 engagement?",
+    opts: ["When the organization has a new system or process in place", "When concerned about potential fraud or misstatements in financial reporting", "When the same controls have been in place for several years", "When the organization needs to provide assurance on its financial statements"],
+    answer: 0,
+    reason: "SOC 1 Type 1 engagements are useful when an organization has implemented new systems or processes and wants to ensure controls are suitably designed. SOC 1 Type 2 is more appropriate when controls have been in place for a period and you want to assess operating effectiveness."
+  },
+  {
+    q: "According to the AICPA, which of the following is NOT a Trust Services Criteria covered in a SOC 2 engagement?",
+    opts: ["Privacy", "Security", "Availability", "Accuracy"],
+    answer: 3,
+    reason: "Accuracy is not one of the five Trust Services Criteria. The five are: Security, Availability, Processing Integrity, Confidentiality, and Privacy."
+  },
+  {
+    q: "Which of the following is an example of a control objective relevant to the Trust Services Criteria of Confidentiality?",
+    opts: ["All transactions are accurately recorded in the financial statements", "Sensitive customer data is protected from unauthorized access", "Data is available and usable when needed", "All financial statements are audited by an external auditor"],
+    answer: 1,
+    reason: "The Trust Services Criteria of Confidentiality relates to protecting sensitive information from unauthorized access."
+  },
+  {
+    q: "Which of the following best describes service commitments in a SOC 2 engagement?",
+    opts: ["The controls and processes an entity has implemented to meet Trust Services Criteria objectives", "The promises made by an entity to its customers about the services it provides", "The policies and procedures in place to protect customer data", "The principles of the Trust Services Criteria"],
+    answer: 1,
+    reason: "Service commitments in a SOC 2 engagement are the promises made by an entity to its customers about the services it provides."
+  },
+  {
+    q: "Which of the following is generally found in the overview section of a SOC service description?",
+    opts: ["The physical and logical components of the system and the controls in place to protect them", "The services provided, the customer base, and the processes involved in delivering the service", "Both", "Neither"],
+    answer: 2,
+    reason: "Both the physical and logical components of the system and the controls in place, as well as the services provided, customer base, and delivery processes are generally found in the overview section of a SOC service description."
+  },
+  {
+    q: "Which of the following is an example of an external risk in a service organization?",
+    opts: ["Employee theft", "Natural disasters", "System failures", "Poor customer service"],
+    answer: 1,
+    reason: "Natural disasters are an example of an external risk — arising from factors outside the organization such as the environment, the economy, or regulatory changes."
+  },
+  {
+    q: "A SOC 1 report is a good fit if your organization provides services that can materially affect your client's",
+    opts: ["Non-financial data and the client will use the report to perform an audit of their financial statements", "Non-financial data and the client will use the report to comply with Sarbanes Oxley", "Financial data and the client will use the report to perform an audit of their financial statements", "All of these"],
+    answer: 2,
+    reason: "SOC 1 is a good fit if your organization provides a service that can materially affect your client's financial data. If it affects non-financial data, SOC 2 rather than SOC 1 would be the better fit."
+  }
+];
+
+let current = 0;
+let score = 0;
+let answered = 0;
+
+function render() {
+  const q = questions[current];
+  document.getElementById('questionNum').textContent = `Question ${current + 1} of ${questions.length}`;
+  document.getElementById('questionText').textContent = q.q;
+  document.getElementById('progressFill').style.width = ((current) / questions.length * 100) + '%';
+  document.getElementById('scoreDisplay').textContent =
+    `Question ${current + 1} of ${questions.length}  |  Score: ${score} / ${answered}`;
+
+  const ul = document.getElementById('options');
+  ul.innerHTML = '';
+  const labels = ['A', 'B', 'C', 'D'];
+  q.opts.forEach((opt, i) => {
+    const li = document.createElement('li');
+    li.textContent = `${labels[i]}. ${opt}`;
+    li.onclick = () => selectAnswer(i);
+    ul.appendChild(li);
+  });
+
+  document.getElementById('explanation').style.display = 'none';
+  document.getElementById('explanation').className = 'explanation';
+  document.getElementById('nextBtn').style.display = 'none';
+}
+
+function selectAnswer(idx) {
+  const q = questions[current];
+  const lis = document.querySelectorAll('#options li');
+
+  // Prevent double-click
+  if (lis[0].classList.contains('disabled')) return;
+
+  lis.forEach(li => li.classList.add('disabled'));
+  answered++;
+
+  const isCorrect = idx === q.answer;
+  if (isCorrect) score++;
+
+  lis[idx].classList.add(isCorrect ? 'correct-answer' : 'wrong-answer');
+  if (!isCorrect) lis[q.answer].classList.add('correct-answer');
+  lis[idx].classList.add('selected');
+
+  const labels = ['A', 'B', 'C', 'D'];
+  const exp = document.getElementById('explanation');
+  exp.innerHTML = `<div class="verdict">${isCorrect ? 'Correct!' : 'Incorrect!'}</div>
+    <div><strong>Correct Answer: ${labels[q.answer]}. ${q.opts[q.answer]}</strong></div>
+    <div style="margin-top:8px">${q.reason}</div>`;
+  exp.className = `explanation ${isCorrect ? 'correct-bg' : 'wrong-bg'}`;
+  exp.style.display = 'block';
+
+  document.getElementById('scoreDisplay').textContent =
+    `Question ${current + 1} of ${questions.length}  |  Score: ${score} / ${answered}`;
+
+  document.getElementById('nextBtn').style.display = 'inline-block';
+  document.getElementById('nextBtn').textContent =
+    current < questions.length - 1 ? 'Next Question' : 'See Results';
+}
+
+function nextQuestion() {
+  current++;
+  if (current >= questions.length) {
+    showResults();
+    return;
+  }
+  render();
+}
+
+function showResults() {
+  const pct = Math.round(score / questions.length * 100);
+  const card = document.getElementById('card');
+  document.getElementById('progressFill').style.width = '100%';
+  document.getElementById('scoreDisplay').textContent = 'Quiz Complete!';
+
+  let msg = '';
+  if (pct >= 90) msg = 'Outstanding! You\'re well prepared!';
+  else if (pct >= 75) msg = 'Great job! Keep studying the areas you missed.';
+  else if (pct >= 60) msg = 'Good effort! Review the topics you got wrong.';
+  else msg = 'Keep studying! Review the material and try again.';
+
+  card.innerHTML = `<div class="results">
+    <h2>Quiz Results</h2>
+    <div class="big-score">${pct}%</div>
+    <div class="summary">${score} out of ${questions.length} correct</div>
+    <div class="summary" style="margin-top:8px">${msg}</div>
+    <button class="btn" onclick="restart()">Restart Quiz</button>
+  </div>`;
+}
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+}
+
+function restart() {
+  current = 0;
+  score = 0;
+  answered = 0;
+  shuffle(questions);
+  document.getElementById('card').innerHTML = `
+    <div class="question-num" id="questionNum"></div>
+    <div class="question-text" id="questionText"></div>
+    <ul class="options" id="options"></ul>
+    <div class="explanation" id="explanation"></div>
+    <button class="btn" id="nextBtn" onclick="nextQuestion()">Next Question</button>`;
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
